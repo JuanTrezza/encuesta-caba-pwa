@@ -47,7 +47,7 @@ jobs:
 
       - name: Caché de Chromium
         id: cache-chromium
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
@@ -74,7 +74,7 @@ jobs:
         run: echo "version=$(node -p "require('./node_modules/firebase-tools/package.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Caché del emulador de Firestore
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/firebase/emulators
           key: firebase-emulators-${{ runner.os }}-${{ steps.firebase-tools.outputs.version }}
